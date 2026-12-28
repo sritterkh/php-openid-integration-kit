@@ -1,0 +1,49 @@
+{
+    "name": "sritterkh/integration-kit",
+    "description": "Building blocks for OpenID Connect integrations of frameworks and applications: access conditions on claims, mapping rules, encrypted transaction and state cookies.",
+    "license": "MIT",
+    "type": "library",
+    "keywords": [
+        "openid-connect",
+        "oauth2",
+        "sso",
+        "integration"
+    ],
+    "authors": [
+        {
+            "name": "Steffen Ritter",
+            "homepage": "https://github.com/sritterkh"
+        }
+    ],
+    "homepage": "https://github.com/sritterkh/php-openid",
+    "support": {
+        "issues": "https://github.com/sritterkh/php-openid/issues",
+        "source": "https://github.com/sritterkh/php-openid",
+        "security": "https://github.com/sritterkh/php-openid/security/policy"
+    },
+    "require": {
+        "php": ">=8.4",
+        "ext-json": "*",
+        "ext-sodium": "*",
+        "psr/http-message": "^1.1 || ^2.0",
+        "sritterkh/oauth-client": "self.version"
+    },
+    "require-dev": {
+        "nyholm/psr7": "^1.8.2",
+        "phpunit/phpunit": "^12.5 || ^13.5"
+    },
+    "minimum-stability": "stable",
+    "autoload": {
+        "psr-4": {
+            "Sritterkh\\IntegrationKit\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Sritterkh\\IntegrationKit\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
