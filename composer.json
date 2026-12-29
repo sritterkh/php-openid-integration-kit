@@ -27,13 +27,13 @@
         "ext-sodium": "*",
         "psr/http-message": "^1.1 || ^2.0",
         "psr/simple-cache": "^2.0 || ^3.0",
-        "sritterkh/oauth-client": "self.version",
-        "sritterkh/openid-connect": "self.version"
+        "sritterkh/oauth-client": "^1.1",
+        "sritterkh/openid-connect": "^1.1"
     },
     "require-dev": {
         "nyholm/psr7": "^1.8.2",
         "phpunit/phpunit": "^12.5 || ^13.5",
-        "sritterkh/oauth-test-kit": "self.version"
+        "sritterkh/oauth-test-kit": "^1.1"
     },
     "minimum-stability": "stable",
     "autoload": {
@@ -48,5 +48,10 @@
     },
     "config": {
         "sort-packages": true
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "1.x-dev"
+        }
     }
 }

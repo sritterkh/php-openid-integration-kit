@@ -11,6 +11,11 @@ All notable changes to `sritterkh/integration-kit` are documented in this file. 
 - `SessionRevocations`: provider sessions ended by back- or front-channel logout, kept in a PSR-16 cache, for
   applications that cannot look up their sessions by provider session.
 
+### Changed
+
+- Other php-openid packages are required with version ranges (e.g. `^1.1`) instead of the same version: a release
+  tag only releases the packages it changes and their dependents.
+
 ## [1.1.0] - 2026-12-29
 
 ### Added
