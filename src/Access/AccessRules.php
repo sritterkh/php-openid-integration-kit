@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Sritterkh\IntegrationKit\Access;
 
+use Sritterkh\IntegrationKit\Claims\ClaimSet;
 use Sritterkh\OAuth\Exception\ConfigurationException;
 
 /**
@@ -65,16 +66,27 @@ final class AccessRules
     /**
      * Whether a user with these claims may sign in. Without conditions, everybody may.
      *
-     * @param array<string, mixed> $claims
+     * @param ClaimSet|array<string, mixed> $claims
      */
-    public function allows(array $claims): bool
+    public function allows(ClaimSet|array $claims): bool
     {
         if ($this->conditions === []) {
             return true;
         }
+        $claims = $claims instanceof ClaimSet ? $claims : ClaimSet::fromArray($claims);
         $matches = array_map(static fn(AccessCondition $condition): bool => $condition->matches($claims), $this->conditions);
 
         return $this->match === self::MATCH_ALL ? !\in_array(false, $matches, true) : \in_array(true, $matches, true);
+    }
+
+    /**
+     * The claim references of the conditions.
+     *
+     * @return list<string>
+     */
+    public function references(): array
+    {
+        return array_map(static fn(AccessCondition $condition): string => $condition->claim, $this->conditions);
     }
 
     public function isRestricted(): bool

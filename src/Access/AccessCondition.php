@@ -4,9 +4,12 @@ declare(strict_types=1);
 
 namespace Sritterkh\IntegrationKit\Access;
 
+use Sritterkh\IntegrationKit\Claims\ClaimSet;
+
 /**
  * A condition on one claim: it has a value (a string, a number, true/false or a list containing it), or — with the
- * value "*" — it is present and not empty.
+ * value "*" — it is present and not empty. The claim is a reference of {@see ClaimSet}, e.g. "groups",
+ * "access_token:realm_access.roles".
  */
 final class AccessCondition
 {
@@ -18,11 +21,11 @@ final class AccessCondition
     ) {}
 
     /**
-     * @param array<string, mixed> $claims
+     * @param ClaimSet|array<string, mixed> $claims
      */
-    public function matches(array $claims): bool
+    public function matches(ClaimSet|array $claims): bool
     {
-        $claim = $claims[$this->claim] ?? null;
+        $claim = ($claims instanceof ClaimSet ? $claims : ClaimSet::fromArray($claims))->get($this->claim);
         if ($this->value === self::ANY_VALUE) {
             return $claim !== null && $claim !== '' && $claim !== [] && $claim !== false;
         }

@@ -26,7 +26,8 @@
         "ext-json": "*",
         "ext-sodium": "*",
         "psr/http-message": "^1.1 || ^2.0",
-        "sritterkh/oauth-client": "self.version"
+        "sritterkh/oauth-client": "self.version",
+        "sritterkh/openid-connect": "self.version"
     },
     "require-dev": {
         "nyholm/psr7": "^1.8.2",

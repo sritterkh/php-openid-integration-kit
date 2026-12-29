@@ -11,5 +11,8 @@ All notable changes to `sritterkh/integration-kit` are documented in this file. 
 - Access conditions on claims (`AccessRules`, `AccessCondition`), the line format of mapping fields (`LineFormat`),
   authenticated encryption with keys per purpose (`SecretBox`), encrypted transaction and state cookies
   (`TransactionCookie`, `StateCookie`); extracted from the TYPO3 extension and the WordPress plugin.
+- `ClaimSet`: claims by reference with source prefixes (`id_token:`, `userinfo:`, `access_token:`) and dotted paths
+  for nested claims; access conditions and mapping rules use it; `ClaimSet::enableAccessTokenClaims()` turns on
+  reading JWT access tokens when a reference needs them.
 - `TargetPath`: targets after login and logout restricted to paths of the application (open redirect protection),
   shared by the Symfony bundle and the Laravel package.
