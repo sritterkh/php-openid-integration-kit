@@ -1,14 +1,13 @@
 # Integration kit
 
-**Building blocks for OpenID Connect integrations of frameworks and applications.**
+Shared code for the framework and CMS integrations built on the OpenID Connect relying party.
 
 [![CI](https://github.com/sritterkh/php-openid/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sritterkh/php-openid/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-Part of [php-openid](https://github.com/sritterkh/php-openid). Used by the TYPO3 extension, the WordPress plugin, the
-Symfony bundle and the Laravel package;
-it contains what every integration on top of [`sritterkh/openid-connect`](https://github.com/sritterkh/php-openid-openid-connect)
-needs besides the framework glue.
+Part of [php-openid](https://github.com/sritterkh/php-openid). The TYPO3 extension, the WordPress plugin, the Symfony
+bundle and the Laravel package all use it. It holds the parts that every integration on top of
+[`sritterkh/openid-connect`](https://github.com/sritterkh/php-openid-openid-connect) needs apart from the framework glue.
 
 > [!NOTE]
 > This is a read-only split of the php-openid monorepository. Please open issues and pull requests
