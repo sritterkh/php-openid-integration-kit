@@ -4,6 +4,14 @@ All notable changes to `sritterkh/integration-kit` are documented in this file. 
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- `CredentialReferences`: secrets and keys a framework already resolved (environment variables, vaults) become the
+  references of the array schema (`plain:…`, `inline:…`), for client authentication, `extensions.jar`,
+  `extensions.dpop` and `openid_connect.id_token_decryption`.
+
 ## [1.2.0] - 2026-12-29
 
 ### Added
